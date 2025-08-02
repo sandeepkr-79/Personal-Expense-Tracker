@@ -2,42 +2,74 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="icon" type="image/png" href="%PUBLIC_URL%/icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#2563eb" />
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="A simple and modern expense tracker built with React."
     />
+    <meta name="apple-mobile-web-app-title" content="Personal Expense Tracker" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <title>Personal Expense Tracker</title>
+    <style>
+      #copyEmailBtn:hover .tooltip {
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+    </style>
   </head>
-  <body>
+  <body style="font-family: 'Roboto', sans-serif;">
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+    <!-- Contact With Us Section START -->
+    <div style="text-align:center; margin-top:30px;">
+      <h4 style="color:#2563eb; margin-bottom:12px;">Let's Connect</h4>
+      <!-- <a
+        href="https://github.com/sandeepkr-79"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="display:inline-block; margin:0 8px; padding:8px 18px; border-radius:6px; font-size:15px; font-weight:500; text-decoration:none; color:#fff; background:#24292f; transition:background 0.2s;"
+      >
+        GitHub
+      </a> -->
+      <button
+        id="copyEmailBtn"
+        style="display:inline-block; margin:0 8px; padding:8px 18px; border-radius:6px; font-size:15px; font-weight:500; border:none; color:#fff; background:#24292f; cursor:pointer; position:relative; transition:background 0.2s;"
+      >
+        79sandeepkr@gmail.com
+        <span class="tooltip" style="visibility:hidden; opacity:0;  color:#000000; position:absolute; left:50%; top:-18px; transform:translateX(-50%); font-size:13px; transition:opacity 0.2s; font-weight:bold; white-space:nowrap;">
+          Click to copy
+        </span>
+      </button>
+      <span id="copyMsg" style="color:#2563eb; margin-left:8px; display:none;">Email Copied!</span>
+    </div>
+    <!-- Contact With Us Section END -->
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+    <footer style="text-align:center; color:#888; margin-top:30px;">
+      <svg width="20" height="20" viewBox="0 0 20 20" style="vertical-align:middle; margin-right:4px;">
+        <path fill="#2563eb" d="M2 17l4.35-1.45a8.5 8.5 0 0 1 8.1-8.1L17 2l-5.45 2.55A8.5 8.5 0 0 1 3.45 13.65L2 17z"/>
+        <circle fill="#2563eb" cx="14" cy="6" r="2"/>
+      </svg>
+      Designed and Developed by <b>@S.sandeep_</b>
+      <img src="https://www.svgrepo.com/show/530572/accelerate.svg" alt="Expense Icon" width="22" height="22" style="vertical-align:middle; margin-right:6px;" />
+    </footer>
+
+    <script>
+      document.getElementById('copyEmailBtn').addEventListener('click', function() {
+        navigator.clipboard.writeText('79sandeepkr@gmail.com').then(function() {
+          var copyMsg = document.getElementById('copyMsg');
+          copyMsg.style.display = 'inline';
+          setTimeout(function() {
+            copyMsg.style.display = 'none';
+          }, 2000);
+        }, function(err) {
+          console.error('Could not copy text: ', err);
+        });
+      });
+    </script>
   </body>
 </html>

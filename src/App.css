@@ -1,38 +1,168 @@
 .App {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 28px 22px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+  transition: background 0.3s, color 0.3s;
+}
+
+body {
+  background: #f3f4f6;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark {
+  background: #18181b;
+  color: #f1f5f9;
+}
+
+.App.dark {
+  background: #23272f;
+  color: #f1f5f9;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.40);
+}
+
+.App.dark input,
+.App.dark button[type="submit"] {
+  background: #18181b;
+  color: #f1f5f9;
+  border: 1px solid #444;
+}
+
+.App.dark input::placeholder {
+  color: #a3a3a3;
+}
+
+.App.dark li {
+  background: #2d2f36;
+  color: #f1f5f9;
+}
+
+.App.dark li button {
+  background: #e53e3e;
+  color: #fff;
+}
+
+.App.dark li button:hover {
+  background: #c53030;
+}
+
+h2 {
   text-align: center;
+  color: #2563eb;
+  margin-bottom: 18px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+form {
   display: flex;
   flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+input[type="number"],
+input[type="text"],
+input[type="date"],
+select {
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 16px;
+  background: #f8fafc;
+  transition: border 0.2s;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus {
+  border: 1.5px solid #2563eb;
+  outline: none;
+}
+
+.App.dark input,
+.App.dark select {
+  background: #18181b;
+  color: #f1f5f9;
+  border: 1px solid #444;
+}
+
+button[type="submit"] {
+  padding: 10px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+button[type="submit"]:hover {
+  background: #1d4ed8;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  background: #f1f5f9;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  color: #222;
 }
 
-.App-link {
-  color: #61dafb;
+.App.dark li {
+  background: #2d2f36;
+  color: #f1f5f9;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+li button {
+  background: #e53e3e;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-left: 10px;
+  transition: background 0.2s;
+}
+
+li button:hover {
+  background: #c53030;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+h3 {
+  margin-top: 24px;
+  color: #2563eb;
+}
+
+@media (max-width: 600px) {
+  .App {
+    max-width: 98vw;
+    padding: 10px 2vw;
   }
-  to {
-    transform: rotate(360deg);
+  h2 {
+    font-size: 1.3rem;
   }
 }
